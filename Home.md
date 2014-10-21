@@ -8,5 +8,5 @@ This project is divided into two layers: The bottom layer is the MAS (Multi Agen
 
 This repository consists of the EMAS algorithm which uses the [MAS engine](https://github.com/ParaPhraseAGH/erlang-mas) as a backend. The Wiki is organised as follows:
 
-1. [EMAS algorithm](https://github.com/ParaPhraseAGH/erlang/wiki/EMAS-algorithm) - describes in more detail the EMAS algorithm
-2. [Custom Operators](https://github.com/ParaPhraseAGH/erlang/wiki/Custom-operators) - provides a more detailed description how to create custom operators and optimise your problem using EMAS
+1. [EMAS algorithm](https://github.com/ParaPhraseAGH/erlang-emas/wiki/EMAS-algorithm) - describes in more detail the EMAS algorithm
+2. [Custom Operators](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Custom-operators) - provides a more detailed description how to create custom operators and optimise your problem using EMAS
