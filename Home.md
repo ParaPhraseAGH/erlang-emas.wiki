@@ -10,3 +10,4 @@ This repository consists of the EMAS algorithm which uses the [MAS engine](https
 
 1. [EMAS algorithm](https://github.com/ParaPhraseAGH/erlang-emas/wiki/EMAS-algorithm) - describes in more detail the EMAS algorithm
 2. [Custom Operators](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Custom-operators) - provides a more detailed description how to create custom operators and optimise your problem using EMAS
+3. [Tutorial](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Tutorial) - a step-by-step tutorial showing how to use this application to solve your own specific problems
