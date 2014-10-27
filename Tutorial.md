@@ -14,9 +14,11 @@ As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-e
 * mutation/2
 * recombination/3.
 
-Let's go through them one by one.
+All of them take as an argument a record sim_params() which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `deps/mas/etc/emas.conf`.
 
-Solution
+Let's go through the callbacks one by one.
+
+#### Solution
 This is the simplest function we have to implement. It gets the parameter list as an argument and generates a single random solution for the problem. It usually is a vector of numbers and in our case it's a list of 0s and 1s of a specified length. You don't have to worry about seeding the processes. Probably you would also want to include the problem_size parameter in the sim_params list and not hardcode it into the file. Our function can look like this:
 
 ```erlang
