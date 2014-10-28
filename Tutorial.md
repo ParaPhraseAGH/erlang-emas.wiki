@@ -6,7 +6,14 @@ The application in its default version optimises the multimodal [Rastrigin funct
 
 Files which are supposed to provide problem operators should implement an Erlang behaviour [`emas_genetic_ops`](https://github.com/ParaPhraseAGH/erlang-emas/blob/master/src/emas_genetic_ops.erl). This behaviour defines a few callbacks that have to be provided for the program to work. Previously mentioned exemplary file `emas_test_ops.erl` also implements this behaviour.
 
-Let's assume that we want to solve the [Low Autocorrelated Binary Sequences](http://militzer.berkeley.edu/papers/merit49.pdf) problem. It is a simple problem to understand, however very demanding computationally.
+Let's assume that we want to find a maximum of a simple polynomial function:
+
+![f(x) =  -x^4 + 5 * x^3 - 7 * x^2 + 3*x](http://www.sciweavers.org/tex2img.php?eq=%20f%28x%29%20%3D%20-x%5E4%20%2B%205x%5E3%20-%207x%5E2%20%2B%203x&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+
+which has a plot:
+
+![plot](http://www.wolframalpha.com/share/img?i=d41d8cd98f00b204e9800998ecf8427ehquggo62do&f=HBQTQYZYGY4TQNBZGJSTKNJSHAYDCNBZGU3DOYJRG44DGMBYGZTAaaaa)
+
 
 As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Custom-operators) wiki section, there are four functions that one needs to implement for the program to run:
 * solution/1
@@ -19,9 +26,41 @@ All of them take as an argument a record sim_params() which is a structure conta
 Let's go through the callbacks one by one.
 
 #### Solution
-This is the simplest function we have to implement. It gets the parameter list as an argument and generates a single random solution for the problem. It usually is a vector of numbers and in our case it's a list of 0s and 1s of a specified length. You don't have to worry about seeding the processes. Probably you would also want to include the problem_size parameter in the sim_params list and not hardcode it into the file. Our function can look like this:
+This is the simplest function we have to implement. It gets the parameter list as an argument and generates a single random solution for the problem. It usually is a vector of numbers, but in our case it's just one float, because the function has just one dimension. You don't have to worry about seeding the processes. We need a random real number, so our function can look like this:
 
 ```erlang
-solution(SP) ->
-	[random:uniform(2) - 1 || _ <- lists:seq(1, SP#sim_params.problem_size)].
+solution(_Parameters) ->
+	1 / random_denominator(random:uniform()) * math:pow(-1, random:uniform(2)).
+
+random_denominator(X) when X == 0 ->
+	random_denominator(random:uniform());
+random_denominator(X) ->
+	X;
+```
+#### Evaluation
+Another callback that needs to be implemented is the evaluation function, which transforms a solution (which is defined by the aforementioned function) to a float representing the fitness value. It also takes an argument containing simulation parameters, which is taken by all callbacks.
+
+The function should judge _how good_ a certain solution is and assign it a number - the higher the number, the better the solution. In our case the function is given and we just need to type in the formula:
+
+```erlang
+evaluation(X, _Parameters) ->
+	-math:pow(X, 4) + 5 * math:pow(X, 3) - 7 * math:pow(X, 2) + 3 * X.
+```
+
+#### Mutation
+Mutation is one of the most important operators of all. It is applied very rarely, however has a critical influence on the algorithm. It is supposed to randomly modify an individual, but the change should be relatively small. It is supposed to add variety to the algorithm and avoid getting stuck in local minima. In our case we can implement mutation as adding/subtracting 1 from the solution. It can look like this:
+
+```erlang
+mutation(X, _Parameters) ->
+	X + math:pow(-1, random:uniform(2)).
+```
+
+#### Recombination
+The last callback is supposed to create new individuals by mixing two others. It is the essence of evolutionary part of the algorithm and should be created thoughtfully. We want to produce two new solutions incorporating properties of both their parents. In the case of finding the global maximum of a one-dimensional function, which is quite an artificial problem, we need to find two values in between the parents. We might use the mean of two values, however we should generate two different individuals therefore two values equally far from the mean can be taken. The callback can look as the following:
+
+```erlang
+recombination(X, Y, _Parameters) ->
+	D = abs(X - Y) / 6,
+	Mean = (X + Y) / 2,
+	{Mean - D, Mean + D}.
 ```
