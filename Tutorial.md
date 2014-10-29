@@ -8,7 +8,7 @@ Files which are supposed to provide problem operators should implement an Erlang
 
 Let's assume that we want to find a maximum of a simple polynomial function:
 
-![f(x) =  -x^4 + 5 * x^3 - 7 * x^2 + 3*x](http://www.sciweavers.org/tex2img.php?eq=%20f%28x%29%20%3D%20-x%5E4%20%2B%205x%5E3%20-%207x%5E2%20%2B%203x&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+![f(x) =  -x^4 + 5 * x^3 - 7 * x^2 + 3*x](http://www.wolframalpha.com/share/img?i=d41d8cd98f00b204e9800998ecf8427e5d5aevslq6&f=HBQTQYZYGY4TQNBZGJSTKNJSHAYDCNBZGVRTGMRYGE3WCMBZMNQQaaaa)
 
 which has a plot:
 
@@ -35,7 +35,7 @@ solution(_Parameters) ->
 random_denominator(X) when X == 0 ->
 	random_denominator(random:uniform());
 random_denominator(X) ->
-	X;
+	X.
 ```
 #### Evaluation
 Another callback that needs to be implemented is the evaluation function, which transforms a solution (which is defined by the aforementioned function) to a float representing the fitness value. It also takes an argument containing simulation parameters, which is taken by all callbacks.
@@ -56,11 +56,52 @@ mutation(X, _Parameters) ->
 ```
 
 #### Recombination
-The last callback is supposed to create new individuals by mixing two others. It is the essence of evolutionary part of the algorithm and should be created thoughtfully. We want to produce two new solutions incorporating properties of both their parents. In the case of finding the global maximum of a one-dimensional function, which is quite an artificial problem, we need to find two values in between the parents. We might use the mean of two values, however we should generate two different individuals therefore two values equally far from the mean can be taken. The callback can look as the following:
+The last callback is supposed to create new individuals by mixing two others. It is the essence of evolutionary part of the algorithm and should be created thoughtfully. We want to produce two new solutions incorporating properties of both their parents. In the case of finding the global maximum of a one-dimensional function, which is quite an artificial problem, we need to find two values in between the parents. We might use the mean of two values, however we should generate two different individuals. The callback can look as the following:
 
 ```erlang
 recombination(X, Y, _Parameters) ->
-	D = abs(X - Y) / 6,
+	D = (abs(X - Y) / 2) * random:uniform(),
 	Mean = (X + Y) / 2,
 	{Mean - D, Mean + D}.
 ```
+
+#### Running
+That's it. Our operators module now looks like this:
+```erlang
+-module(simple_ops).
+-behaviour(emas_genetic_ops).
+
+-export ([evaluation/2, mutation/2, recombination/3, solution/1]).
+
+solution(_Parameters) ->
+    1 / random_denominator(random:uniform()) * math:pow(-1, random:uniform(2)).
+
+random_denominator(X) when X == 0 ->
+    random_denominator(random:uniform());
+random_denominator(X) ->
+    X.
+
+
+evaluation(X, _Parameters) ->
+    -math:pow(X, 4) + 5 * math:pow(X, 3) - 7 * math:pow(X, 2) + 3 * X.
+
+
+mutation(X, _Parameters) ->
+    X + math:pow(-1, random:uniform(2)).
+
+
+recombination(X, Y, _Parameters) ->
+    D = (abs(X - Y) / 2) * random:uniform(),
+    Mean = (X + Y) / 2,
+    {Mean - D, Mean + D}.
+```
+
+The last step is to compile and run the program. You should save this file in `src` directory and compile the project (and start the shell) with `make shell` command.
+
+You can launch the calculation by typing:
+```erlang
+emas:start(mas_sequential, 5000, [{genetic_ops, simple_ops}]).
+```
+The third argument is mandatory, because it selects your operators. The other two can be tweaked according to your needs.
+
+Congratulations, you launched your first simulation with custom operators!
