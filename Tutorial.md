@@ -21,7 +21,7 @@ As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-e
 * mutation/2
 * recombination/3.
 
-All of them take as an argument a record sim_params() which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `deps/mas/etc/emas.conf`.
+All of them take as an argument a record sim_params() which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `deps/mas/etc/emas.config`.
 
 Let's go through the callbacks one by one.
 
