@@ -38,9 +38,9 @@ random_denominator(X) ->
 	X.
 ```
 #### Evaluation
-Another callback that needs to be implemented is the evaluation function, which transforms a solution (which is defined by the aforementioned function) to a float representing the fitness value. It also takes an argument containing simulation parameters, which is taken by all callbacks.
+Another callback that needs to be implemented is the evaluation function, which transforms a solution (which is defined by the aforementioned function) to a float representing the fitness value. It also takes an argument containing simulation parameters, which is also passed to all callbacks.
 
-The function should judge _how good_ a certain solution is and assign it a number - the higher the number, the better the solution. In our case the function is given and we just need to type in the formula:
+The function should judge _how good_ a certain solution is and assign a value to it - the higher the value, the better the solution. In our case the function is given and we just need to type in the formula:
 
 ```erlang
 evaluation(X, _Parameters) ->
