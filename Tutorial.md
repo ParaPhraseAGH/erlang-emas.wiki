@@ -21,7 +21,7 @@ As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-e
 * mutation/2
 * recombination/3.
 
-All of them take as an argument a record `sim_params()` which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `deps/mas/etc/emas.config`.
+All of them take as an argument a record `sim_params()` which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `src/emas_config.erl`.
 
 Let's go through the callbacks one by one.
 
@@ -100,8 +100,8 @@ The last step is to compile and run the program. You should save this file in `s
 
 You can launch the calculation by typing:
 ```erlang
-emas:start(mas_sequential, 5000, [{genetic_ops, simple_ops}]).
+emas:start(5000, [{genetic_ops, simple_ops}, {model, mas_sequential}]).
 ```
-The third argument is mandatory, because it selects your operators. The other two can be tweaked according to your needs.
+The `genetic_ops` parameter is mandatory, because it selects your operators. `model` parameter and time can be tweaked according to your needs.
 
 Congratulations, you launched your first simulation with custom operators!
