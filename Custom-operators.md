@@ -8,14 +8,12 @@ In order to ensure complience with the EMAS application, the custom operators ne
 
 Custom operators can be provided as an Erlang module implementing the `emas_genetic_ops` behaviour. An atom representing the name of your module should be set as the value of a parameter `genetic_ops` in `emas.config`.
 
-Your callbacks will only be called from the [`emas_genetic`](https://github.com/ParaPhraseAGH/erlang-emas/blob/master/src/emas_genetic.erl) module.
-
 The algorithm will maximize the objective function represented by the `emas_evaluation/2` callback.
 
 
 ##### `emas_genetic_ops` behaviour
 
-This behaviour is defined in [`src/emas_genetic_ops.erl`](https://github.com/ParaPhraseAGH/erlang-emas/blob/master/src/emas_genetic_ops.erl). The four following callback functions need to be implemented:
+This behaviour is defined in [`src/emas_genetic_ops.erl`](https://github.com/ParaPhraseAGH/erlang-emas/blob/master/src/emas_genetic_ops.erl). The five following callback functions need to be implemented:
 
 ```erlang
 solution(Params :: sim_params()) -> solution().
@@ -43,4 +41,8 @@ recombination(ParentSolutionA :: solution(), ParentSolutionB :: solution(),
 
 Recombinates the two given parent solutions in order to obtain two children solutions.
 
+```erlang
+config() -> Extra :: term().
+```
 
+Enables the user to create an arbitrary data structure with custom parameters, which can later be accessed in the `sim_params()` object under the `extra` field.
