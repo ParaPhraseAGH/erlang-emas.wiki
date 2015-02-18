@@ -15,13 +15,14 @@ which has a plot:
 ![plot](http://www.wolframalpha.com/share/img?i=d41d8cd98f00b204e9800998ecf8427ehquggo62do&f=HBQTQYZYGY4TQNBZGJSTKNJSHAYDCNBZGU3DOYJRG44DGMBYGZTAaaaa)
 
 
-As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Custom-operators) wiki section, there are four functions that one needs to implement for the program to run:
-* solution/1
-* evaluation/2
-* mutation/2
-* recombination/3.
+As mentioned in the [Custom operators](https://github.com/ParaPhraseAGH/erlang-emas/wiki/Custom-operators) wiki section, there are five functions that one needs to implement for the program to run:
+* `solution/1`
+* `evaluation/2`
+* `mutation/2`
+* `recombination/3`
+* `config/0`
 
-All of them take as an argument a record `sim_params()` which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `src/emas_config.erl`.
+Almost all of them take as an argument a record `sim_params()` which is a structure containing basic parameters for the algorithm. You can view what it contains and its default values in the file `src/emas_config.erl`.
 
 Let's go through the callbacks one by one.
 
@@ -56,7 +57,7 @@ mutation(X, _Parameters) ->
 ```
 
 #### Recombination
-The last callback is supposed to create new individuals by mixing two others. It is the essence of evolutionary part of the algorithm and should be created thoughtfully. We want to produce two new solutions incorporating properties of both their parents. In the case of finding the global maximum of a one-dimensional function, which is quite an artificial problem, we need to find two values in between the parents. We might use the mean of two values, however we should generate two different individuals. The callback can look as the following:
+This callback is supposed to create new individuals by mixing two others. It is the essence of evolutionary part of the algorithm and should be created thoughtfully. We want to produce two new solutions incorporating properties of both their parents. In the case of finding the global maximum of a one-dimensional function, which is quite an artificial problem, we need to find two values in between the parents. We might use the mean of two values, however we should generate two different individuals. The callback can look as the following:
 
 ```erlang
 recombination(X, Y, _Parameters) ->
@@ -64,6 +65,13 @@ recombination(X, Y, _Parameters) ->
 	Mean = (X + Y) / 2,
 	{Mean - D, Mean + D}.
 ```
+#### Config
+The last callback is design to enable you to pass custom parameters to the other operators. You may create an arbitrary data structure in this callback and this term will be included in the `sim_params()` record under the field `extra`. You may access this field in every other callback should you need your own specific parameters. In our very simple example no additional parameters are neccessary, therefore we can leave the field blank.
+
+```erlang
+config() -> undefined.
+```
+
 
 #### Running
 That's it. Our operators module now looks like this:
@@ -94,6 +102,9 @@ recombination(X, Y, _Parameters) ->
     D = (abs(X - Y) / 2) * random:uniform(),
     Mean = (X + Y) / 2,
     {Mean - D, Mean + D}.
+
+
+config() -> undefined.
 ```
 
 The last step is to compile and run the program. You should save this file in `src` directory and compile the project (and start the shell) with `make shell` command.
