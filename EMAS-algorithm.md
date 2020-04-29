@@ -36,11 +36,9 @@ behaviour(Agent) ->
 
 There are three possible actions an agent can undertake (excluding migration):
 
-\begin{itemize}
-	\item death
-	\item reproduction
-	\item fight
-\end{itemize}
+* death
+* reproduction
+* fight
 
 Death is an equivalent of removing an agent from the population. It usually means either terminating the agent's process or deleting an object from a data structure.
 
